@@ -3,7 +3,9 @@ package org.example.dao;
 import org.example.domain.Elemento;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class DaoElementosImplementacion implements DaoElementos{
     private Elementos lista;
@@ -50,17 +52,35 @@ public class DaoElementosImplementacion implements DaoElementos{
     @Override
     public List<Elemento> listadoOrdenado(boolean ascendente) {
         List<Elemento> copiaOrd = new ArrayList<Elemento>(lista.getListaElementos());
+        Collections.sort(copiaOrd);
+        if (!ascendente){
+            Collections.reverse(copiaOrd);
+        }
         return copiaOrd;
     }
 
     @Override
     public boolean modificarCategoria(int id, String categoria) {
-        return false;
+        boolean respuesta = false;
+        for (int i = 0; i < lista.getListaElementos().size() && !respuesta; i++) {
+            if (lista.getListaElementos().get(i).getId().equalsIgnoreCase(String.valueOf(id))){
+                lista.getListaElementos().get(i).setCategoria(categoria);
+                respuesta = true;
+            }
+        }
+        return respuesta;
     }
 
     @Override
     public boolean modificarElemento(int id, String palabra) {
-        return false;
+        boolean respuesta = false;
+        for (int i = 0; i < lista.getListaElementos().size() && !respuesta; i++) {
+            if (lista.getListaElementos().get(i).getId().equalsIgnoreCase(String.valueOf(id))){
+                lista.getListaElementos().get(i).setPalabra(palabra);
+                respuesta = true;
+            }
+        }
+        return respuesta;
     }
 
     @Override
@@ -70,11 +90,25 @@ public class DaoElementosImplementacion implements DaoElementos{
 
     @Override
     public boolean eliminarElemento(int id) {
-        return false;
+        boolean respuesta = false;
+        for (int i = 0; i < lista.getListaElementos().size() && !respuesta; i++) {
+            if (lista.getListaElementos().get(i).getId().equalsIgnoreCase(String.valueOf(id))){
+                lista.getListaElementos().remove(i);
+                respuesta = true;
+            }
+        }
+        return respuesta;
     }
 
     @Override
     public String getPalabraAdivinar(String categoria) {
-        return "";
+        String palabra ="";
+        Random rand = new Random();
+        while(palabra.isEmpty()){
+            if (lista.getListaElementos().get(rand.nextInt()).getCategoria().equalsIgnoreCase(categoria)){
+                palabra = lista.getListaElementos().get(rand.nextInt()).getCategoria();
+            }
+        }
+        return palabra;
     }
 }

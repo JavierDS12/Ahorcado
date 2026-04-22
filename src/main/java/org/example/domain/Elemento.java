@@ -78,6 +78,10 @@ public class Elemento implements Comparable{
 
     @Override
     public int compareTo(Object o) {
-        return this.palabra.compareToIgnoreCase(((Elemento)o).getPalabra());
+        int retorno = this.categoria.compareToIgnoreCase(((Elemento)o).getCategoria());
+        if (retorno == 0){
+            retorno = this.palabra.compareToIgnoreCase(((Elemento)o).getPalabra());
+        }
+        return retorno;
     }
 }

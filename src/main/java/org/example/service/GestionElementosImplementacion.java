@@ -5,6 +5,7 @@ import org.example.dao.DaoElementosImplementacion;
 import org.example.domain.Elemento;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class GestionElementosImplementacion implements GestionElementos{
@@ -20,42 +21,42 @@ public class GestionElementosImplementacion implements GestionElementos{
 
     @Override
     public boolean isEmptyElementosList() {
-        return false;
+        return daoElementos.isEmptyElementosList();
     }
 
     @Override
     public List<Elemento> getListaElementos() {
-        return List.of();
+        return daoElementos.getElementos();
     }
 
     @Override
-    public boolean insertarElemento(Elemento Elemento) {
-        return false;
+    public boolean insertarElemento(Elemento elemento) {
+        return daoElementos.insertarElemento(elemento);
     }
 
     @Override
     public String getPalabraAdivinar(String categoria) {
-        return "";
+        return daoElementos.getPalabraAdivinar(categoria);
     }
 
     @Override
     public List<Elemento> listar(String categoria) {
-        return List.of();
+        return daoElementos.getElementosCategoria(categoria);
     }
 
     @Override
     public List<Elemento> listarElementos(boolean ascendente) {
-        return List.of();
+        return daoElementos.listadoOrdenado(ascendente);
     }
 
     @Override
     public boolean modificarElemento(String id, String incognita) {
-        return false;
+        return daoElementos.modificarElemento(Integer.parseInt(id), incognita);
     }
 
     @Override
     public List<Elemento> getListaElementosCategoria(String categoria) {
-        return List.of();
+        return daoElementos.getElementosCategoria(categoria);
     }
 
     @Override
